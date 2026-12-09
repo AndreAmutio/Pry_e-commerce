@@ -393,3 +393,25 @@
         padding: 18px;
     }
 }
+
+/* RESPONSIVE - PRODUCTOS */
+
+@media (max-width: 1024px) {
+
+    .productos {
+        padding: 60px 35px;
+    }
+
+    .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .producto-imagen {
+        height: 250px;
+    }
+
+    .productos-seccion {
+        padding: 40px 35px 65px;
+    }
+}
