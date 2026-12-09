@@ -3,11 +3,11 @@ const totalCarrito = document.getElementById("total-carrito");
 const botonVaciar = document.getElementById("vaciar-carrito");
 
 function obtenerCarrito() {
-    return JSON.parse(localStorage.getItem("carrito")) || [];
+    return JSON.parse(sessionStorage.getItem("carrito")) || [];
 }
 
 function guardarCarrito(carrito) {
-    localStorage.setItem("carrito", JSON.stringify(carrito));
+    sessionStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 function formatearPrecio(precio) {
@@ -30,6 +30,7 @@ function actualizarContador() {
         contador.textContent = totalUnidades;
     }
 }
+
 function mostrarCarrito() {
     const carrito = obtenerCarrito();
 
@@ -41,6 +42,7 @@ function mostrarCarrito() {
         actualizarContador();
         return;
     }
+
     let total = 0;
 
     carrito.forEach(function (producto, indice) {
@@ -67,6 +69,7 @@ function mostrarCarrito() {
     });
 
     totalCarrito.textContent = formatearPrecio(total);
+
     const botonesEliminar = listaCarrito.querySelectorAll(".btn-eliminar");
 
     botonesEliminar.forEach(function (boton) {
@@ -90,8 +93,9 @@ function mostrarCarrito() {
 
 if (botonVaciar) {
     botonVaciar.addEventListener("click", function () {
-        localStorage.removeItem("carrito");
+        sessionStorage.removeItem("carrito");
         mostrarCarrito();
     });
 }
+
 mostrarCarrito();

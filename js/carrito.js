@@ -1,5 +1,5 @@
 const contadorCarrito = document.getElementById("contador-carrito");
-let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let carrito = JSON.parse(sessionStorage.getItem("carrito")) || [];
 
 function actualizarContadorCarrito() {
     const totalUnidades = carrito.reduce(function (total, producto) {
@@ -15,6 +15,13 @@ document.addEventListener("click", function (event) {
     const boton = event.target.closest(".btn-agregar-carrito");
 
     if (!boton) {
+        return;
+    }
+    const sesionIniciada = sessionStorage.getItem("sesionIniciada") === "true";
+
+    if (!sesionIniciada) {
+        alert("Para agregar productos al carrito, primero debes iniciar sesión.");
+        window.location.href = "./login.html";
         return;
     }
     const tarjeta = boton.closest(".producto-card");
@@ -41,7 +48,7 @@ document.addEventListener("click", function (event) {
             cantidad: cantidad
         });
     }
-    localStorage.setItem("carrito", JSON.stringify(carrito));
+    sessionStorage.setItem("carrito", JSON.stringify(carrito));
     actualizarContadorCarrito();
     alert(nombre + " se agregó al carrito.");
 });

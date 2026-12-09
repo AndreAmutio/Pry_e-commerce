@@ -15,6 +15,7 @@ if (botonCerrarSesion) {
         // Elimina datos de la sesión
         sessionStorage.removeItem("sesionIniciada");
         sessionStorage.removeItem("usuarioLogueado");
+        sessionStorage.removeItem("carrito");
 
         window.location.href = "./login.html";
     });
