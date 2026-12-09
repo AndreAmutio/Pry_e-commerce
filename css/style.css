@@ -521,3 +521,68 @@ h3 {
     font-size: 11px;
     font-weight: bold;
 }
+
+/* MENU RESPONSIVE */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--crema);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 27px;
+        letter-spacing: 2px;
+    }
+
+    .logo span {
+        font-size: 27px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background-color: var(--verde-bosque);
+        border-bottom: 1px solid var(--oro);
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .navbar nav.activo {
+        display: flex;
+    }
+
+    .navbar nav a {
+        font-size: 17px;
+    }
+
+    .nav-icons {
+        gap: 14px;
+    }
+
+    .nav-icons a {
+        font-size: 18px;
+    }
+
+    #btn-cerrar-sesion {
+        font-size: 12px;
+    }
+}

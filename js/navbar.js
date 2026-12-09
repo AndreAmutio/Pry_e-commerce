@@ -33,3 +33,23 @@ if (navbarLinks) {
         navbarLinks.appendChild(enlace);
     });
 }
+
+// MENU HAMBURGUESA
+
+const botonMenu = document.getElementById("menu-toggle");
+
+if (botonMenu && navbarLinks) {
+    botonMenu.addEventListener("click", function () {
+        const abierto = navbarLinks.classList.toggle("activo");
+
+        botonMenu.setAttribute("aria-expanded", abierto);
+        botonMenu.setAttribute(
+            "aria-label",
+            abierto ? "Cerrar menú" : "Abrir menú"
+        );
+
+        botonMenu.innerHTML = abierto
+            ? '<i class="bi bi-x-lg"></i>'
+            : '<i class="bi bi-list"></i>';
+    });
+}
